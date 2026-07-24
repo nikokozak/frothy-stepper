@@ -171,7 +171,7 @@ runtime, and checks acceleration, reversal, stopping, numeric limits, wrapped
 microsecond timing, invalid state, and generated native wiring:
 
 ```sh
-FROTHY_SOURCE_ROOT=/path/to/FrothyRewrite ./test/test.sh
+FROTHY_SOURCE_ROOT=/path/to/frothy ./test/test.sh
 ```
 
 Passing this test does not replace physical motor and timing tests.
