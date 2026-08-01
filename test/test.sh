@@ -16,10 +16,13 @@ trap cleanup EXIT
 
 export FROTHY_SOURCE_ROOT
 make -C "$FROTHY_SOURCE_ROOT" frothy-host-command >/dev/null
-PROFILE=host_normal BUILD_DIR="$build_dir" \
-  "$frothy" build --project "$project" >/dev/null
+"$frothy" build --project "$project" --no-make >/dev/null
+generated="$project/.frothy/build/seeed_xiao_rp2040"
+make -C "$FROTHY_SOURCE_ROOT" artifacts \
+  BOARD=host PROFILE=host_normal BUILD_DIR="$build_dir" \
+  FROTHY_LIB_NATIVES_C="$generated/lib_natives.c" \
+  FROTHY_LIBS_CMAKE="$generated/libs.cmake" >/dev/null
 binary="$build_dir/frothy.elf"
-generated="$project/.frothy/build/host"
 
 grep -Fq 'native/stepper.c' "$generated/libs.cmake"
 grep -Fq '"stepper.running?", fr_lib_stepper_running, 1' \

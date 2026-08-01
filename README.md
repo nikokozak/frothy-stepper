@@ -4,7 +4,7 @@ Frothy Stepper adds smooth, accelerated motion to
 [Frothy](https://frothy.dev) projects that use a step-and-direction motor
 driver such as an A4988 or DRV8825.
 
-**Current version:** 0.1.4
+**Current version:** 0.1.5
 
 **Status:** Experimental
 
@@ -16,14 +16,20 @@ injury.
 
 ## What you need
 
-- A Frothy-supported ESP32 board.
+- A supported 32-bit Frothy device board.
 - A step-and-direction motor driver.
 - A suitable external motor power supply.
 - A 32-bit Frothy profile with cells and GPIO support.
 
-The library currently declares support for `esp32_devkit_v1`,
-`seeed_xiao_esp32c6`, and `seeed_xiao_esp32s3`. The `host` target is included
-for testing.
+The library supports these device boards:
+
+- `arduino_nano_rp2040_connect`
+- `seeed_xiao_rp2040`
+- `esp32_devkit_v1`
+- `seeed_xiao_esp32c6`
+- `seeed_xiao_esp32s3`
+
+The test runs the native code with the `host_normal` profile.
 
 This is a Frothy library with a C component. Its native words must be compiled
 into the firmware, so adding the dependency requires rebuilding and flashing
@@ -74,6 +80,10 @@ stepper.move-to: motor, 6400
 
 forever [ stepper.run: motor ]
 ```
+
+The RP2040 target uses GPIO numbers. It does not use the board D labels.
+On the Nano, use GPIO 25 and GPIO 15 for D2 and D3.
+On the XIAO, GPIO 2 and GPIO 3 are D8 and D10.
 
 `stepper.run` is nonblocking and emits at most one step each time it is called.
 Call it frequently while the motor is moving. The example moves to absolute
@@ -174,6 +184,7 @@ microsecond timing, invalid state, and generated native wiring:
 FROTHY_SOURCE_ROOT=/path/to/frothy ./test/test.sh
 ```
 
+The test also validates a XIAO RP2040 library composition.
 Passing this test does not replace physical motor and timing tests.
 
 ## Origin and license

@@ -1,5 +1,5 @@
 name = "frothy-stepper-test"
-board = "host"
+board = "seeed_xiao_rp2040"
 
 [deps]
 frothy-stepper = { path = ".." }
