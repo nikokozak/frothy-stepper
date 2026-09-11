@@ -18,6 +18,14 @@ export FROTHY_SOURCE_ROOT
 make -C "$FROTHY_SOURCE_ROOT" frothy-host-command >/dev/null
 "$frothy" build --project "$project" --no-make >/dev/null
 generated="$project/.frothy/build/seeed_xiao_rp2040"
+mkdir "$build_dir/c3"
+cat > "$build_dir/c3/frothy.toml" <<'TOML'
+name = "stepper-c3-test"
+board = "seeed_xiao_esp32c3"
+[deps]
+frothy-stepper = { path = "../frothy-stepper" }
+TOML
+"$frothy" build --project "$build_dir/c3" --no-make >/dev/null
 make -C "$FROTHY_SOURCE_ROOT" artifacts \
   BOARD=host PROFILE=host_normal BUILD_DIR="$build_dir" \
   FROTHY_LIB_NATIVES_C="$generated/lib_natives.c" \
